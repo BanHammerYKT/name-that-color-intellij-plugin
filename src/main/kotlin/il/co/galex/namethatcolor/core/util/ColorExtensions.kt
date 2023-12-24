@@ -3,6 +3,7 @@ package il.co.galex.namethatcolor.core.util
 import il.co.galex.namethatcolor.core.model.Hsl
 import il.co.galex.namethatcolor.core.model.Rgb
 import il.co.galex.namethatcolor.plugin.util.ALPHA_SEPARATOR
+import il.co.galex.namethatcolor.plugin.util.KOTLIN_ALPHA_SUFFIX
 import java.util.*
 import kotlin.math.roundToInt
 
@@ -60,4 +61,18 @@ fun String.toXmlName(percentAlpha: Int?): String {
         name += "$ALPHA_SEPARATOR$percentAlpha"
     }
     return name
+}
+
+/**
+ * Transforms a color name like "Navy Blue" to a Kotlin name like "navyBlue"
+ */
+fun String.toKotlinName(percentAlpha: Int?): String {
+    val name = split(" ")
+            .filter { it.isNotBlank() }
+            .mapIndexed { index, word ->
+                val lower = word.lowercase(Locale.getDefault())
+                if (index == 0) lower else lower.replaceFirstChar { it.uppercase() }
+            }
+            .joinToString("")
+    return if (percentAlpha != null) "$name$KOTLIN_ALPHA_SUFFIX$percentAlpha" else name
 }

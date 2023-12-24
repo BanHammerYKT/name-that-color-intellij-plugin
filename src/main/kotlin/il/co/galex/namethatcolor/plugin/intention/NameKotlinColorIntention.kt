@@ -4,16 +4,21 @@ import com.intellij.codeInsight.intention.IntentionAction
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.util.TextRange
+import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
 import il.co.galex.namethatcolor.core.model.Color
 import il.co.galex.namethatcolor.core.model.HexColor
+import il.co.galex.namethatcolor.core.util.toKotlinName
+import org.jetbrains.kotlin.psi.KtConstantExpression
 import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
+import org.jetbrains.kotlin.psi.KtNamedDeclaration
+import org.jetbrains.kotlin.psi.KtParameter
+import org.jetbrains.kotlin.psi.KtProperty
 
 /**
- * Adds the found color name as a comment at the end of the line
- * containing the Kotlin color string
+ * Renames the variable, constant or parameter containing the Kotlin color
+ * to the found color name (for example: val color = "#8D90A1" becomes val regalBlue = "#8D90A1")
  */
 @Suppress("DialogTitleCapitalization")
 class NameKotlinColorIntention(private val text: String, private val hexColor: HexColor, private val find: (color: HexColor) -> Pair<HexColor, Color>) : IntentionAction {
@@ -24,21 +29,32 @@ class NameKotlinColorIntention(private val text: String, private val hexColor: H
     override fun isAvailable(project: Project, editor: Editor?, file: PsiFile?): Boolean = true
 
     override fun invoke(project: Project, editor: Editor?, file: PsiFile?) {
-        if (file == null || editor == null) return
+        if (file == null) return
 
-        val entries = PsiTreeUtil.findChildrenOfType(file, KtLiteralStringTemplateEntry::class.java)
-        val entry = entries.firstOrNull { it.text.contains(hexColor.input) } ?: return
+        val literal = findLiteral(file) ?: return
+        val declaration = findRenameTarget(literal) ?: return
+        if (declaration.name.isNullOrEmpty()) return
 
-        val document = editor.document
-        val lineNumber = document.getLineNumber(entry.textOffset)
-        // skip if the line is already commented with a name
-        val lineText = document.getText(TextRange(document.getLineStartOffset(lineNumber), document.getLineEndOffset(lineNumber)))
-        if (lineText.contains("//")) return
-
-        val name = find(hexColor).second.name
+        val name = find(hexColor).second.name.toKotlinName(hexColor.percentAlpha)
 
         WriteCommandAction.writeCommandAction(project, file).run<Exception> {
-            document.insertString(document.getLineEndOffset(lineNumber), " // $name")
+            declaration.setName(name)
         }
     }
+
+    /**
+     * finds the color literal in the file (string "#FF5733" or integer 0xFF5733)
+     */
+    private fun findLiteral(file: PsiFile): PsiElement? {
+        val stringEntries = PsiTreeUtil.findChildrenOfType(file, KtLiteralStringTemplateEntry::class.java)
+        val intEntries = PsiTreeUtil.findChildrenOfType(file, KtConstantExpression::class.java)
+                .filter { it.text.startsWith("0x", ignoreCase = true) }
+        return (stringEntries + intEntries).firstOrNull { it.text.contains(hexColor.input) }
+    }
+
+    /**
+     * finds the nearest val/var property or parameter that can be renamed
+     */
+    private fun findRenameTarget(literal: PsiElement): KtNamedDeclaration? =
+            PsiTreeUtil.getParentOfType(literal, KtProperty::class.java, KtParameter::class.java)
 }
