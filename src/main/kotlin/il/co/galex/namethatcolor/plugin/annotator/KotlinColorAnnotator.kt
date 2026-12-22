@@ -57,13 +57,13 @@ class KotlinColorAnnotator : Annotator {
 
             // color list from name that color (weak warning, not an error - the code is valid)
             holder.newAnnotation(HighlightSeverity.WEAK_WARNING, KOTLIN_COLOR_ANNOTATION_MESSAGE)
-                    .newFix(NameKotlinColorIntention(NAME_THAT_COLOR, color, ColorNameFinder::findColor))
+                    .newFix(NameKotlinColorIntention(NAME_THAT_COLOR, color, ColorNameFinder::findColor, element))
                     .registerFix()
                     .create()
 
             // material color palette
             holder.newAnnotation(HighlightSeverity.WEAK_WARNING, KOTLIN_MATERIAL_COLOR_ANNOTATION_MESSAGE)
-                    .newFix(NameKotlinColorIntention(NAME_THAT_MATERIAL_COLOR, color, ColorNameFinder::findMaterialColor))
+                    .newFix(NameKotlinColorIntention(NAME_THAT_MATERIAL_COLOR, color, ColorNameFinder::findMaterialColor, element))
                     .registerFix()
                     .create()
         } catch (e: Exception) {
