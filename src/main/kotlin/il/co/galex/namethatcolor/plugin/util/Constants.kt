@@ -14,6 +14,14 @@ const val MATERIAL_COLOR_ANNOTATION_MESSAGE = "Convert this automatically to an 
 const val KOTLIN_COLOR_ANNOTATION_MESSAGE = "Rename this color using a name from a large set of colors"
 const val KOTLIN_MATERIAL_COLOR_ANNOTATION_MESSAGE = "Rename this color as a Material Color"
 
+const val XML_COLOR_ANNOTATION_MESSAGE = "Rename this color using a name from a large set of colors"
+const val XML_MATERIAL_COLOR_ANNOTATION_MESSAGE = "Rename this color as a Material Color"
+
+const val NAME_ATTRIBUTE = "name"
+const val TYPE_ATTRIBUTE = "type"
+const val COLOR_TAG_NAME = "color"
+const val COLOR_TYPE_ATTRIBUTE_VALUE = "color"
+
 const val ALPHA_SEPARATOR = "_alpha_"
 const val KOTLIN_ALPHA_SUFFIX = "Alpha"
 
