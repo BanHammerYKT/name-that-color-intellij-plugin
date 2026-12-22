@@ -23,7 +23,13 @@
     <extensions defaultExtensionNs="com.intellij">
         <completion.contributor language="XML" implementationClass="il.co.galex.namethatcolor.plugin.completion.ClipboardCompletionContributor" />
         <completion.contributor language="XML" implementationClass="il.co.galex.namethatcolor.plugin.completion.CaretCompletionContributor" />
-        <annotator language="XML" implementationClass="il.co.galex.namethatcolor.plugin.annotator.ColorAnnotator"/>
+        <localInspection
+                language="XML"
+                displayName="Unnamed color literal"
+                groupName="Android"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="il.co.galex.namethatcolor.plugin.inspection.XmlColorNamingInspection"/>
 
     </extensions>
 </idea-plugin>

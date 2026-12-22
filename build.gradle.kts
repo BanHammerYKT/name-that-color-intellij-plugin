@@ -37,9 +37,7 @@ tasks {
     test {
         filter {
             if (!providers.gradleProperty("platformTests").isPresent) {
-                excludeTestsMatching("il.co.galex.namethatcolor.plugin.annotator.*")
                 excludeTestsMatching("il.co.galex.namethatcolor.plugin.inspection.*")
-                excludeTestsMatching("il.co.galex.namethatcolor.plugin.intention.*")
                 excludeTestsMatching("il.co.galex.namethatcolor.plugin.quickfix.*")
             }
         }
