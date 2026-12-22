@@ -1,5 +1,11 @@
 <idea-plugin>
     <extensions defaultExtensionNs="com.intellij">
-        <annotator language="kotlin" implementationClass="il.co.galex.namethatcolor.plugin.annotator.KotlinColorAnnotator"/>
+        <localInspection
+                language="kotlin"
+                displayName="Unnamed color literal"
+                groupName="Android"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="il.co.galex.namethatcolor.plugin.inspection.KotlinColorNamingInspection"/>
     </extensions>
 </idea-plugin>

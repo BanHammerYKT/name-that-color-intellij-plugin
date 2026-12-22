@@ -12,7 +12,6 @@ const val COLOR_ANNOTATION_MESSAGE = "Convert this automatically to an XML color
 const val MATERIAL_COLOR_ANNOTATION_MESSAGE = "Convert this automatically to an XML color tag named as a Material Color"
 
 const val KOTLIN_COLOR_ANNOTATION_MESSAGE = "Rename this color using a name from a large set of colors"
-const val KOTLIN_MATERIAL_COLOR_ANNOTATION_MESSAGE = "Rename this color as a Material Color"
 
 const val XML_COLOR_ANNOTATION_MESSAGE = "Rename this color using a name from a large set of colors"
 const val XML_MATERIAL_COLOR_ANNOTATION_MESSAGE = "Rename this color as a Material Color"
