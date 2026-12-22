@@ -10,9 +10,9 @@ import com.intellij.psi.util.PsiTreeUtil
 import il.co.galex.namethatcolor.core.model.Color
 import il.co.galex.namethatcolor.core.model.HexColor
 import il.co.galex.namethatcolor.core.util.toKotlinName
+import il.co.galex.namethatcolor.plugin.util.findRenameTarget
 import org.jetbrains.kotlin.psi.KtConstantExpression
 import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
-import org.jetbrains.kotlin.psi.KtNamedDeclaration
 import org.jetbrains.kotlin.psi.KtParameter
 import org.jetbrains.kotlin.psi.KtProperty
 
@@ -33,9 +33,10 @@ class NameKotlinColorIntention(private val text: String, private val hexColor: H
 
         val literal = findLiteral(file) ?: return
         val declaration = findRenameTarget(literal) ?: return
-        if (declaration.name.isNullOrEmpty()) return
 
         val name = find(hexColor).second.name.toKotlinName(hexColor.percentAlpha)
+        // the declaration is already named after this color, nothing to do
+        if (declaration.name == name) return
 
         WriteCommandAction.writeCommandAction(project, file).run<Exception> {
             declaration.setName(name)
@@ -51,10 +52,4 @@ class NameKotlinColorIntention(private val text: String, private val hexColor: H
                 .filter { it.text.startsWith("0x", ignoreCase = true) }
         return (stringEntries + intEntries).firstOrNull { it.text.contains(hexColor.input) }
     }
-
-    /**
-     * finds the nearest val/var property or parameter that can be renamed
-     */
-    private fun findRenameTarget(literal: PsiElement): KtNamedDeclaration? =
-            PsiTreeUtil.getParentOfType(literal, KtProperty::class.java, KtParameter::class.java)
 }

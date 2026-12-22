@@ -4,19 +4,18 @@ import com.intellij.lang.annotation.AnnotationHolder
 import com.intellij.lang.annotation.Annotator
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.psi.PsiElement
-import com.intellij.psi.util.PsiTreeUtil
 import il.co.galex.namethatcolor.core.manager.ColorNameFinder
 import il.co.galex.namethatcolor.core.model.HexColor
+import il.co.galex.namethatcolor.core.util.toKotlinName
 import il.co.galex.namethatcolor.plugin.intention.NameKotlinColorIntention
 import il.co.galex.namethatcolor.plugin.util.KOTLIN_COLOR_ANNOTATION_MESSAGE
 import il.co.galex.namethatcolor.plugin.util.KOTLIN_MATERIAL_COLOR_ANNOTATION_MESSAGE
 import il.co.galex.namethatcolor.plugin.util.NAME_THAT_COLOR
 import il.co.galex.namethatcolor.plugin.util.NAME_THAT_MATERIAL_COLOR
+import il.co.galex.namethatcolor.plugin.util.findRenameTarget
 import org.jetbrains.kotlin.psi.KtCallExpression
 import org.jetbrains.kotlin.psi.KtConstantExpression
 import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
-import org.jetbrains.kotlin.psi.KtParameter
-import org.jetbrains.kotlin.psi.KtProperty
 import org.jetbrains.kotlin.psi.KtValueArgument
 
 /**
@@ -43,10 +42,18 @@ class KotlinColorAnnotator : Annotator {
         } ?: return
 
         // only offer the rename quick fix when the color lives in a renameable declaration (val/var or parameter)
-        if (PsiTreeUtil.getParentOfType(element, KtProperty::class.java, KtParameter::class.java) == null) return
+        val declaration = findRenameTarget(element) ?: return
+        val currentName = declaration?.name
 
         try {
             val color = HexColor(stripHexPrefix(input))
+
+            // names that the declaration would get from each palette
+            val colorName = ColorNameFinder.findColor(color).second.name.toKotlinName(color.percentAlpha)
+            val materialName = ColorNameFinder.findMaterialColor(color).second.name.toKotlinName(color.percentAlpha)
+
+            // the declaration is already named after the color, nothing to suggest
+            if (currentName == colorName || currentName == materialName) return
 
             // color list from name that color (weak warning, not an error - the code is valid)
             holder.newAnnotation(HighlightSeverity.WEAK_WARNING, KOTLIN_COLOR_ANNOTATION_MESSAGE)
