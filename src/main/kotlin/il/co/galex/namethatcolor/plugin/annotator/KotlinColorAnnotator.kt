@@ -8,11 +8,7 @@ import il.co.galex.namethatcolor.core.manager.ColorNameFinder
 import il.co.galex.namethatcolor.core.model.HexColor
 import il.co.galex.namethatcolor.core.util.toKotlinName
 import il.co.galex.namethatcolor.plugin.intention.NameKotlinColorIntention
-import il.co.galex.namethatcolor.plugin.util.KOTLIN_COLOR_ANNOTATION_MESSAGE
-import il.co.galex.namethatcolor.plugin.util.KOTLIN_MATERIAL_COLOR_ANNOTATION_MESSAGE
-import il.co.galex.namethatcolor.plugin.util.NAME_THAT_COLOR
-import il.co.galex.namethatcolor.plugin.util.NAME_THAT_MATERIAL_COLOR
-import il.co.galex.namethatcolor.plugin.util.findRenameTarget
+import il.co.galex.namethatcolor.plugin.util.*
 import org.jetbrains.kotlin.psi.KtCallExpression
 import org.jetbrains.kotlin.psi.KtConstantExpression
 import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
@@ -46,7 +42,7 @@ class KotlinColorAnnotator : Annotator {
         val currentName = declaration?.name
 
         try {
-            val color = HexColor(stripHexPrefix(input))
+            val color = HexColor(input.stripHexPrefix())
 
             // names that the declaration would get from each palette
             val colorName = ColorNameFinder.findColor(color).second.name.toKotlinName(color.percentAlpha)
@@ -84,9 +80,6 @@ class KotlinColorAnnotator : Annotator {
         val call = argument.parent?.parent as? KtCallExpression ?: return false
         return call.calleeExpression?.text == "Color"
     }
-
-    private fun stripHexPrefix(text: String): String =
-            if (text.startsWith("0x", ignoreCase = true)) text.substring(2) else text
 
     private companion object {
         // 0x followed by 3, 4, 6 or 8 hex digits (same formats as HexColor supports)

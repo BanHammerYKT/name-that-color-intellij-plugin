@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -17,7 +18,10 @@ dependencies {
     intellijPlatform {
         androidStudio("2025.2.2.1")
         bundledPlugin("org.jetbrains.android")
+        bundledPlugin("org.jetbrains.kotlin")
+        testFramework(TestFrameworkType.Platform)
     }
+    testImplementation("junit:junit:4.13.2")
 }
 
 kotlin {
@@ -29,6 +33,16 @@ kotlin {
 }
 
 tasks {
+    // fast unit tests by default; run the heavy IDE platform tests with: ./gradlew test -PplatformTests
+    test {
+        filter {
+            if (!providers.gradleProperty("platformTests").isPresent) {
+                excludeTestsMatching("il.co.galex.namethatcolor.plugin.annotator.*")
+                excludeTestsMatching("il.co.galex.namethatcolor.plugin.intention.*")
+            }
+        }
+    }
+
     // Set the JVM compatibility versions
     withType<JavaCompile> {
         sourceCompatibility = "21"

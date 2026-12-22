@@ -11,6 +11,7 @@ import il.co.galex.namethatcolor.core.model.Color
 import il.co.galex.namethatcolor.core.model.HexColor
 import il.co.galex.namethatcolor.core.util.toKotlinName
 import il.co.galex.namethatcolor.plugin.util.findRenameTarget
+import il.co.galex.namethatcolor.plugin.util.matchesColorLiteral
 import org.jetbrains.kotlin.psi.KtConstantExpression
 import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
 
@@ -52,9 +53,6 @@ class NameKotlinColorIntention(private val text: String, private val hexColor: H
         val stringEntries = PsiTreeUtil.findChildrenOfType(file, KtLiteralStringTemplateEntry::class.java)
         val intEntries = PsiTreeUtil.findChildrenOfType(file, KtConstantExpression::class.java)
                 .filter { it.text.startsWith("0x", ignoreCase = true) }
-        return (stringEntries + intEntries).firstOrNull { it.text.stripHexPrefix().equals(hexColor.input, ignoreCase = true) }
+        return (stringEntries + intEntries).firstOrNull { matchesColorLiteral(it.text, hexColor.input) }
     }
-
-    private fun String.stripHexPrefix(): String =
-            if (startsWith("0x", ignoreCase = true)) substring(2) else this
 }

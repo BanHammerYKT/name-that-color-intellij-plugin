@@ -4,6 +4,8 @@ import il.co.galex.namethatcolor.core.model.Hsl
 import il.co.galex.namethatcolor.core.model.Rgb
 import il.co.galex.namethatcolor.core.util.hsl
 import il.co.galex.namethatcolor.core.util.rgb
+import il.co.galex.namethatcolor.core.util.toKotlinName
+import il.co.galex.namethatcolor.core.util.toXmlName
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -37,5 +39,22 @@ class ColorExtensionsTest {
         assertEquals(Hsl(35, 88, 51), "f09414".hsl())
         // some other random color with different values
         assertEquals(Hsl(254, 46, 11), "150f29".hsl())
+    }
+
+    @Test
+    fun `name to xml name`() {
+        assertEquals("black", "Black".toXmlName(null))
+        assertEquals("navy_blue", "Navy Blue".toXmlName(null))
+        assertEquals("navy_blue_alpha_50", "Navy Blue".toXmlName(50))
+    }
+
+    @Test
+    fun `name to kotlin name`() {
+        assertEquals("black", "Black".toKotlinName(null))
+        assertEquals("navyBlue", "Navy Blue".toKotlinName(null))
+        assertEquals("navyBlue", "navy blue".toKotlinName(null))
+        assertEquals("navyBlueAlpha50", "Navy Blue".toKotlinName(50))
+        // material palette names keep their underscores
+        assertEquals("pink_900", "pink_900".toKotlinName(null))
     }
 }
