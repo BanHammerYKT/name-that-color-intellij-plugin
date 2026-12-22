@@ -6,6 +6,7 @@ import il.co.galex.namethatcolor.core.util.roundTo2Decimal
 import il.co.galex.namethatcolor.core.util.roundTo2HexString
 import java.util.*
 
+@Suppress("CanBeVal")
 class HexColor(val input: String) {
 
     private var alpha: String? = null

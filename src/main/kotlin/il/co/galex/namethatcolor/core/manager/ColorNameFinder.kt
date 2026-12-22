@@ -11,7 +11,7 @@ import kotlin.math.pow
 
 /**
  * Class which loads all the hex codes and names and prepare the RGB and HSL values to be searched for an exact or closest match
- * Based on http://chir.ag/projects/ntc/ntc.js
+ * Based on https://chir.ag/projects/ntc/ntc.js
  */
 object ColorNameFinder {
 
@@ -19,17 +19,17 @@ object ColorNameFinder {
     private var materialColors: List<Color> = colorsMaterialNames.map { entry -> Color(entry.key, entry.value, entry.key.rgb(), entry.key.hsl()) }
 
     /**
-     * look for the Color of an hexadecimal color
+     * look for the Color of a hexadecimal color
      */
     fun findColor(color: HexColor) = find(color, colors)
 
     /**
-     * look for the Color of an hexadecimal material color
+     * look for the Color of a hexadecimal material color
      */
     fun findMaterialColor(color: HexColor) = find(color, materialColors)
 
     /**
-     * look for the Color of an hexadecimal color
+     * look for the Color of a hexadecimal color
      */
     private fun find(color: HexColor, colors: List<Color>): Pair<HexColor, Color> {
 
@@ -46,7 +46,7 @@ object ColorNameFinder {
                 val ndf1 = (r - col.rgb.r).toDouble().pow(2.0).toInt() + (g - col.rgb.g).toDouble().pow(2.0).toInt() + (b - col.rgb.b).toDouble().pow(2.0).toInt()
                 val ndf2 = (h - col.hsl.h).toDouble().pow(2.0).toInt() + (s - col.hsl.s).toDouble().pow(2.0).toInt() + (l - col.hsl.l).toDouble().pow(2.0).toInt()
                 val ndf = ndf1 + ndf2 * 2
-                if (df < 0 || df > ndf) {
+                if (df !in 0..ndf) {
                     df = ndf
                     cl = index
                 }

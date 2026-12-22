@@ -62,7 +62,7 @@ class KotlinColorNamingInspection : LocalInspectionTool() {
                             NameKotlinColorQuickFix(NAME_THAT_COLOR, color, ColorNameFinder::findColor, element),
                             NameKotlinColorQuickFix(NAME_THAT_MATERIAL_COLOR, color, ColorNameFinder::findMaterialColor, element)
                     )
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     // found that a color is not valid for us, ignoring it
                 }
             }

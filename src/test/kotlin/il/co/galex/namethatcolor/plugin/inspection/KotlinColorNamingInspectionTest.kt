@@ -16,13 +16,13 @@ class KotlinColorNamingInspectionTest : BasePlatformTestCase() {
     }
 
     private fun weakWarningMessages(highlights: List<HighlightInfo>): List<String> =
-            highlights.filter { it.severity == HighlightSeverity.WEAK_WARNING }
-                    .map { it.description }
+        highlights.filter { it.severity == HighlightSeverity.WEAK_WARNING }
+            .map { it.description }
 
     private fun quickFixNames(highlights: List<HighlightInfo>): List<String> =
-            highlights.flatMap { highlight ->
-                highlight.quickFixActionRanges.map { it.first.action?.text }
-            }.filterNotNull()
+        highlights.flatMap { highlight ->
+            highlight.quickFixActionRanges.map { it.first.action.text }
+        }
 
     fun `test string color in property gets a weak warning with both quick fixes`() {
         val highlights = highlight("""val color1 = "#000080"""")

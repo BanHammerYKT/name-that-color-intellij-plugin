@@ -1,3 +1,5 @@
+@file:Suppress("SpellCheckingInspection")
+
 package il.co.galex.namethatcolor.core.manager
 
 import il.co.galex.namethatcolor.core.model.Hsl

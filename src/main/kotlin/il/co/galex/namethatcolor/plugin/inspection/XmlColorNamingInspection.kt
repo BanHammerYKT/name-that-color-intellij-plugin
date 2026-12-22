@@ -47,7 +47,7 @@ class XmlColorNamingInspection : LocalInspectionTool() {
                         // color inside a named tag (e.g. <color name="...">): offer to rename the tag
                         else -> if (isColorTag(parentTag)) renameIfPossible(parentTag, color, element, holder)
                     }
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     // found that a color is not valid for us, ignoring it
                 }
             }

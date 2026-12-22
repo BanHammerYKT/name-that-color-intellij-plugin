@@ -1,11 +1,10 @@
 package il.co.galex.namethatcolor.core.util
 
-import il.co.galex.namethatcolor.core.model.Color
-
 /**
  * List of colors
- * Based on http://chir.ag/projects/ntc/ntc.js
+ * Based on https://chir.ag/projects/ntc/ntc.js
  */
+@Suppress("SpellCheckingInspection")
 val colorsNames = mapOf(
         "000000" to "Black",
         "000080" to "Navy Blue",

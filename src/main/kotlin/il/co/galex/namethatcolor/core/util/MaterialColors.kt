@@ -1,5 +1,6 @@
 package il.co.galex.namethatcolor.core.util
 
+@Suppress("SpellCheckingInspection")
 val colorsMaterialNames = mapOf(
         "000000" to "black",
         "FFFFFF" to "white",

@@ -27,6 +27,7 @@ import org.jetbrains.kotlin.psi.KtLiteralStringTemplateEntry
  * @param find resolves the color (and its name) from the chosen palette
  * @param literal the exact color literal to rename, when known (passed by the annotator)
  */
+@Suppress("UsePropertyAccessSyntax")
 class NameKotlinColorQuickFix(
         private val text: String,
         private val hexColor: HexColor,

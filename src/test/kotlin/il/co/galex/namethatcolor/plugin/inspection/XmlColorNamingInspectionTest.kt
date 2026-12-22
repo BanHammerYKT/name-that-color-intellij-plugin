@@ -20,13 +20,13 @@ class XmlColorNamingInspectionTest : BasePlatformTestCase() {
     }
 
     private fun weakWarningMessages(highlights: List<HighlightInfo>): List<String> =
-            highlights.filter { it.severity == HighlightSeverity.WEAK_WARNING }
-                    .map { it.description }
+        highlights.filter { it.severity == HighlightSeverity.WEAK_WARNING }
+            .map { it.description }
 
     private fun quickFixNames(highlights: List<HighlightInfo>): List<String> =
-            highlights.flatMap { highlight ->
-                highlight.quickFixActionRanges.map { it.first.action?.text }
-            }.filterNotNull()
+        highlights.flatMap { highlight ->
+            highlight.quickFixActionRanges.map { it.first.action.text }
+        }
 
     fun `test raw color inside resources is reported with wrap quick fixes`() {
         val highlights = highlight("<resources>#000080</resources>")

@@ -10,7 +10,7 @@ class ColorNameFinderTest {
     fun `find a color`() {
         // black exact match
         assertEquals("Black", ColorNameFinder.findColor(HexColor("#000000")).second.name)
-        // non exact match
+        // non-exact match
         assertEquals("Black Russian", ColorNameFinder.findColor(HexColor("#000010")).second.name)
         // white exact match
         assertEquals("White", ColorNameFinder.findColor(HexColor("#FFFFFF")).second.name)

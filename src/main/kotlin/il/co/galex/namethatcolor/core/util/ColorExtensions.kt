@@ -8,7 +8,7 @@ import java.util.*
 import kotlin.math.roundToInt
 
 /**
- * Transforms a hexadecimal color like "8D90A1" to an Rgb(141, 144, 161)
+ * Transforms a hexadecimal color like "8D90A1" to a Rgb(141, 144, 161)
  */
 fun String.rgb() = Rgb(
         r = this.substring(0, 2).toInt(16),
@@ -17,8 +17,8 @@ fun String.rgb() = Rgb(
 )
 
 /**
- * Transforms an hexadecimal color like "#8D90A1" to an Hsl(231, 10, 59)
- * Based on http://www.niwa.nu/2013/05/math-behind-colorspace-conversions-rgb-hsl/
+ * Transforms a hexadecimal color like "#8D90A1" to a Hsl(231, 10, 59)
+ * Based on https://www.niwa.nu/2013/05/math-behind-colorspace-conversions-rgb-hsl/
  */
 fun String.hsl(): Hsl {
 
@@ -33,8 +33,8 @@ fun String.hsl(): Hsl {
         return Hsl(0, 0, l.roundTo2Decimal())
     } else {
 
-        //If Luminance is smaller then 0.5, then Saturation = (max-min)/(max+min)
-        //If Luminance is bigger then 0.5. then Saturation = ( max-min)/(2.0-max-min)
+        //If Luminance is smaller than 0.5, then Saturation = (max-min)/(max+min)
+        //If Luminance is bigger than 0.5. then Saturation = ( max-min)/(2.0-max-min)
         val s = if (l < 0.5) (max - min) / (max + min) else (max - min) / (2.0 - max - min)
 
         //If Red is max, then Hue = (G-B)/(max-min)
